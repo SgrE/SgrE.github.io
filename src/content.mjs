@@ -14,7 +14,7 @@ const mail = `<div style="line-height:1.45;margin:10px 0">
   x = <span style="color:#99233b">fanghui.liu</span><br>
   y = <span style="color:#174e80">outlook.com</span>
   <small>${tr('(preferred)','（首选）')}</small><br>
-  y = <span style="color:#174e80">sjtu.edu.cn</span>
+  y = <span style="color:#174e80">sjtu.edu.cn/warwick.ac.uk</span>
 </div>`
 const news=JSON.parse(read('news.json')).map(([date,en,zh])=>'<div class="news"><time>'+date+'</time><div>'+tr(md.parseInline(en),md.parseInline(zh))+'</div></div>').join('')
 const localized=(s)=>s.replace(/PhD Students|Undergraduate Students|Former Students and Mentees|Visiting Students|Shanghai Jiao Tong University \(SJTU\)|University of Warwick|Teaching assistant|Course page|course page|Lecture notes|Workshop organizer|Guest editor|Area Chair|Funding reviewers|Program Committee Member\/Conference Reviewers|Journal Reviewers|Optimisation methods|Discrete Mathematics and Its Applications 2|Mathematics of data|EPFL and KU Leuven/g,k=>tr(k,{'PhD Students':'博士生','Undergraduate Students':'本科生','Former Students and Mentees':'往届学生与指导经历','Visiting Students':'访问学生','Shanghai Jiao Tong University (SJTU)':'上海交通大学','University of Warwick':'华威大学','Teaching assistant':'助教','course page':'课程主页','Course page':'课程主页','Lecture notes':'讲义','Workshop organizer':'研讨会组织','Guest editor':'客座编辑','Area Chair':'领域主席','Funding reviewers':'基金评审','Program Committee Member/Conference Reviewers':'程序委员会及会议评审','Journal Reviewers':'期刊评审','Optimisation methods':'优化方法','Discrete Mathematics and Its Applications 2':'离散数学及其应用 2','Mathematics of data':'数据数学','EPFL and KU Leuven':'洛桑联邦理工学院与鲁汶大学'}[k]))
