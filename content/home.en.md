@@ -5,8 +5,8 @@ I'm currently a tenure-track associate professor at Institute of Natural Science
 
 ## Research Interests
 
-My current work focuses on **mathematical foundations of modern machine learning** (e.g., function space theory, scaling of generalization), and **LLM pertaining** from the perspective of ***technical science***. Previously, I worked on lean in machine learning theory (AI4SLT), kernel methods/approximation. See [Research & talks →](research.html)
+My current work focuses on **mathematical foundations of modern machine learning** (e.g., function space theory, scaling of generalization), and **LLM pretaining** from the perspective of ***technical science***. Previously, I worked on lean in machine learning theory (AI4SLT), kernel methods/approximation, LLM post-training. See [Research & talks →](research.html)
 
 ## Positions
 
-PhD positions for autumn 2027 are filled. For master’s and undergraduate research opportunities, please see [FLINT Lab positions](flint.html#positions).
+<strong style="color:#99233b">PhD positions for Fall 2027 are filled.</strong> For master’s and undergraduate research opportunities, please see [FLINT Lab positions](flint.html#positions).
