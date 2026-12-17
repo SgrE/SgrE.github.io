@@ -1,4 +1,4 @@
-## Biosketch
+## About me
 
 I lead [FLINT Lab](flint.html) at Shanghai Jiao Tong University, where I supervise PhD students in mathematics and artificial intelligence. Previously, I was an assistant professor at the University of Warwick and a postdoctoral researcher at EPFL and KU Leuven. I received my PhD from Shanghai Jiao Tong University in 2019 and my bachelor’s degree from Harbin Institute of Technology in 2014.
 
