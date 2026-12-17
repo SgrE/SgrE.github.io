@@ -166,3 +166,20 @@ footer{font-size:13px}
 .B .news time{font-size:15px}.B .map{min-height:110px}
 .B .lab img{width:min(440px,100%)}.B .lab .people h3{color:#454b52}
 .B details[open] summary{margin-bottom:12px}
+
+/* Homepage name */
+.B header h1 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.B header h1 small {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-left: 0;
+    line-height: 1;
+    color: #99233b;
+}
