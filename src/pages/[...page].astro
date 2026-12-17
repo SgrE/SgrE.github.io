@@ -4,6 +4,28 @@ import '../style.css'
 import 'katex/dist/katex.min.css'
 export function getStaticPaths(){return Object.keys(pages).map(page=>({params:{page:page==="index"?undefined:page}}))}
 const page=Astro.params.page||"index"
+let content = pages[page]
+
+if (page === 'index') {
+  const positions = []
+
+  const intro = content.replace(
+    /<h2 class="(en|zh)">\s*(?:Positions|招生信息|招生)\s*<\/h2>[\s\S]*?(?=<h2\b|<\/div>\s*<\/div>\s*<section class="wide">)/gi,
+    section => {
+      positions.push(section)
+      return ''
+    }
+  )
+
+  if (positions.length) {
+    content = intro.replace(
+      '<section class="wide">',
+      () => '<section class="wide" id="positions">'
+          + positions.join('')
+          + '</section><section class="wide">'
+    )
+  }
+}
 ---
 <!doctype html>
 <html lang="en">
@@ -18,7 +40,7 @@ try{let lang=new URLSearchParams(location.search).get('lang')||localStorage.getI
 <body class="B"><div id="wrap">
 <header><h1><a href="index.html">Fanghui Liu<small>刘方辉</small></a></h1>
 <nav>{Object.entries(nav).map(([k,[en,zh]])=><a href={k+'.html'} class={page===k?'active':''} set:html={tr(en,zh)}/>)}<button id="language" set:html={tr('中文','English')}/></nav></header>
-<main set:html={pages[page]}></main>
+<main set:html={content}></main>
 <footer><a href="index.html">Fanghui Liu · SJTU</a><div><a href="awards.html" set:html={tr('Awards','荣誉')}/>　<a href="services.html" set:html={tr('Academic Service','学术服务')}/>　<a href="research.html#talks" set:html={tr('Talks','学术报告')}/></div></footer>
 </div>
 <script is:inline>
