@@ -5,7 +5,7 @@ I'm currently a tenure-track associate professor at Institute of Natural Science
 
 ## Research Interests
 
-I study how efficiently nonlinear models can approximate functions and learn from data. My current work focuses on the mathematical foundations of machine learning, scaling laws and training dynamics for large language models, and parameter-efficient fine-tuning. [Research & talks →](research.html)
+My current work focuses on **mathematical foundations of modern machine learning** (e.g., function space theory, scaling of generalization), and **LLM pertaining** from the perspective of ***technical science***. Previously, I worked on lean in machine learning theory (AI4SLT), kernel methods/approximation. See [Research & talks →](research.html)
 
 ## Positions
 
