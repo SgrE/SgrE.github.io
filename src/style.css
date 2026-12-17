@@ -183,3 +183,13 @@ footer{font-size:13px}
     line-height: 1;
     color: #99233b;
 }
+
+/* Allow the expanded navigation to move below the name on smaller screens. */
+@media(max-width:1150px){
+  .B header{display:block}
+  .B h1{margin-bottom:15px}
+}
+.B #slides ul{margin-block:0.4em}
+.B #slides p{margin:0}
+.B #service,.B #honors{border-top:1px solid #d6d3ce;padding-top:1em}
+.B main{overflow-wrap:anywhere}

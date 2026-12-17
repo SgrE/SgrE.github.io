@@ -14,4 +14,4 @@ The master’s route is Applied Statistics (025200). Students entering in autumn
 
 ### How to apply
 
-Please read [about the lab](#about) and email [fanghui.liu@outlook.com](mailto:fanghui.liu@outlook.com) in English or Chinese with your CV, transcript, research interests and a short explanation of why you would like to work with me. I may not be able to reply to every enquiry.
+Please read [our research interests](research.html) and email [fanghui.liu@outlook.com](mailto:fanghui.liu@outlook.com) in English or Chinese with your CV, transcript, research interests and a short explanation of why you would like to work with me. I may not be able to reply to every enquiry.

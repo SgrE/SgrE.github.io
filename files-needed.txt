@@ -29,6 +29,7 @@ files/Quadrature_demo.zip
 files/RFF-DIGMM_code.zip
 files/RFF_RKKS_poster.pdf
 files/RFFsurvey_demo.zip
+files/bio.text
 files/code-RFF_RKKS.zip
 files/code_DD_RFF.zip
 files/demo-hyperRKHS.zip
