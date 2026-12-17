@@ -4,7 +4,7 @@
 
 <a href="images/RS_mini.jpg" target="_blank" rel="noopener noreferrer"><img src="images/RS_mini.jpg" width="3207" height="882" loading="lazy" alt="从 RKHS 到 Sobolev 空间，比较不同函数空间中的统计效率与计算效率" style="display:block;width:100%;max-width:100%;height:auto;margin:1.2rem auto"></a>
 
-代表工作 · [超越再生核希尔伯特空间的学习](https://arxiv.org/abs/2404.18769) · [泛化曲线的形状](https://arxiv.org/abs/2502.01585) · [特征学习与函数空间](https://arxiv.org/abs/2605.17718)
+代表工作 · [超越再生核希尔伯特空间的学习](https://arxiv.org/abs/2404.18769) · [泛化曲线的形状](https://arxiv.org/abs/2502.01585) 
 
 ### 从技术科学的视角研究大语言模型预训练
 
@@ -12,17 +12,17 @@
 
 钱学森先生的《论技术科学》（1957）启发了我思考这类问题。在我看来，技术科学的核心是**认识问题与建模**。以上面的例子来说，我们需要知道此前训练过程中的哪些信息？哪些量可以实际测量？为了预测改变训练方案后的损失，模型必须保留哪些细节，又可以舍去哪一些？
 
-我结合数学分析、计算与实验来检验这些取舍。例如，先用一种训练方案下的数据确定模型参数，再固定参数，预测另一种方案下的损失曲线。预测从何时、在什么条件下开始偏离实验，也能帮助我们发现建模时遗漏的因素。我希望由此理解尺度律的形成机理，并为给定算力预算下的训练方案选择提供依据。
+我们结合随机矩阵理论、计算与实验来检验这些取舍。例如，先用一种训练方案下的数据确定模型参数，再固定参数，预测另一种方案下的损失曲线。预测从何时、在什么条件下开始偏离实验，也能帮助我们发现建模时遗漏的因素。我希望由此理解尺度律的形成机理，并为给定算力预算下的训练方案选择提供依据。
 
 <a href="files/3+3+2.gif" target="_blank" rel="noopener noreferrer"><img src="files/3+3+2.gif" width="1100" height="740" loading="lazy" alt="从优化步数到内禀时间，比较 300M 模型在 OpenWebText 上采用不同学习率与批大小调度时的训练曲线" style="display:block;width:100%;max-width:660px;height:auto;margin:1.2rem auto"></a>
 
-代表工作 · [尺度律与联合调度](https://arxiv.org/abs/2609.40148) · [Muon 与稳定性边界](https://arxiv.org/abs/2609.34915) · [CSIAM 观点报告《深度学习（理论）的技术科学道路》](files/CSIAM_Position_talk.pdf)
+代表工作 · [尺度律与联合调度](https://arxiv.org/abs/2609.40148) · [Muon 与稳定性边界](https://arxiv.org/abs/2609.34915) 
 
 ### 此前的研究
 
 - **核方法与逼近** · [核逼近中的随机特征](https://arxiv.org/abs/2004.11154)
 - **大语言模型后训练** · [LoRA-One](https://arxiv.org/abs/2502.01235) · [参数高效微调方法的比较](https://arxiv.org/abs/2610.09122)
-- **数学推理** · [DAG-Math](https://arxiv.org/abs/2510.19842)
+- **AI4MATH** · [DAG-Math](https://arxiv.org/abs/2510.19842)· [LeanMarathon-研究如何在 Lean 中形式化长篇数学证明](https://arxiv.org/abs/2610.09122)
 
 ### 科研项目与资助
 
