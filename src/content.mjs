@@ -1,0 +1,41 @@
+import fs from 'node:fs'
+import {Marked} from 'marked'
+import math from 'marked-katex-extension'
+import {papers} from './publications.mjs'
+const md=new Marked(math({throwOnError:false,nonStandard:true}))
+const read=f=>fs.readFileSync('content/'+f,'utf8')
+const file=f=>read(f+'.html')
+export const tr=(en,zh)=>'<span class="en">'+en+'</span><span class="zh">'+zh+'</span>'
+const bi=(en,zh)=>'<div class="en">'+en+'</div><div class="zh">'+zh+'</div>'
+const head=(en,zh,id='')=>'<h2 id="'+id+'">'+tr(en,zh)+'</h2>'
+const scholar='<a class="scholar" href="https://scholar.google.com/citations?user=AKxBgssAAAAJ">Google Scholar</a>'
+const mail='<a href="mailto:fanghui.liu@outlook.com">fanghui.liu@outlook.com</a>'
+const news=JSON.parse(read('news.json')).map(([date,en,zh])=>'<div class="news"><time>'+date+'</time><div>'+tr(md.parseInline(en),md.parseInline(zh))+'</div></div>').join('')
+const localized=(s)=>s.replace(/PhD Students|Undergraduate Students|Former Students and Mentees|Visiting Students|Shanghai Jiao Tong University \(SJTU\)|University of Warwick|Teaching assistant|Course page|course page|Lecture notes|Workshop organizer|Guest editor|Area Chair|Funding reviewers|Program Committee Member\/Conference Reviewers|Journal Reviewers|Optimisation methods|Discrete Mathematics and Its Applications 2|Mathematics of data|EPFL and KU Leuven/g,k=>tr(k,{'PhD Students':'博士生','Undergraduate Students':'本科生','Former Students and Mentees':'往届学生与指导经历','Visiting Students':'访问学生','Shanghai Jiao Tong University (SJTU)':'上海交通大学','University of Warwick':'华威大学','Teaching assistant':'助教','course page':'课程主页','Course page':'课程主页','Lecture notes':'讲义','Workshop organizer':'研讨会组织','Guest editor':'客座编辑','Area Chair':'领域主席','Funding reviewers':'基金评审','Program Committee Member/Conference Reviewers':'程序委员会及会议评审','Journal Reviewers':'期刊评审','Optimisation methods':'优化方法','Discrete Mathematics and Its Applications 2':'离散数学及其应用 2','Mathematics of data':'数据数学','EPFL and KU Leuven':'洛桑联邦理工学院与鲁汶大学'}[k]))
+const profiles=bi('<p>I have also held a Global Visiting Professorship at the Technical University of Munich and was affiliated with DIMAP at Warwick.</p>','<p>我曾任慕尼黑工业大学全球访问教授，并曾为华威大学离散数学与应用中心成员。</p>')
+const posts=fs.readdirSync('content/blog').filter(n=>/^[\w-]+\.md$/.test(n)).sort().reverse().map(f=>{
+const [title,...body]=read('blog/'+f).trim().split('\n')
+return {slug:'post-'+f.slice(0,-3),title:title.replace(/^# /,''),body:md.parse(body.join('\n'))}
+})
+export const nav={index:['Home','首页'],research:['Research & Talks','研究与报告'],publications:['Publications','论文'],teaching:['Teaching','教学'],flint:['FLINT Lab','FLINT 研究组'],blog:['Blog','博客']}
+const jumps=(links)=>'<div class="pages">'+links.map(([id,e,z])=>'<a href="#'+id+'">'+tr(e,z)+'</a>').join('')+'</div>'
+let prev=''
+const records=papers.map(p=>{
+const group=p.pre?'Preprints':p.year
+const prefix=group!==prev?head(group,p.pre?'预印本':group,'year-'+group):''
+prev=group
+return prefix+p.html.replace('<article ','<article data-selected="'+p.selected+'" ')
+}).join('')
+export const pages={
+index:`<div class="grid"><aside class="profile"><img src="images/me.jpg" alt="Fanghui Liu"><div><div class="role">${tr('Associate Professor','长聘教轨副教授')}</div>${tr('Institute of Natural Sciences<br>School of Mathematical Sciences<br>Shanghai Jiao Tong University','上海交通大学<br>自然科学研究院<br>数学科学学院')}<div class="links">${mail}${scholar}<a href="flint.html">FLINT Lab</a></div></div></aside><div class="bodycopy">${md.parse(read('home.en.md')).replaceAll('<h2>','<h2 class="en">').replaceAll('<p>','<p class="en">')}${md.parse(read('home.zh.md')).replaceAll('<h2>','<h2 class="zh">').replaceAll('<p>','<p class="zh">')}</div></div>
+<section class="wide">${head('Recent News','近期动态','news')}${news}</section>
+<details><summary>${tr('Academic Genealogy','学术谱系')}</summary>${file('genealogy')}</details>
+<div id="visitors">${head('Visitors','访客','visitor-heading')}<div class="map"><script id="mapmyvisitors" async src="${read('visitor.txt')}"></script></div></div>`,
+research:head('Research & Talks','研究与报告')+jumps([['talks','Talk slides','报告幻灯片'],['overview','Research overview','研究概览']])+head('Research Interests','研究方向','overview')+bi(md.parse(read('research.en.md')),md.parse(read('research.zh.md')))+'<img class="figure" src="images/RS_mini.jpg" alt="Overview of research directions">'+head('Talks','学术报告','talks')+file('talks')+'<p><a href="FAIS.html">Warwick Foundation of AI Seminar ↗</a></p>',
+publications:head('Publications','论文')+'<div class="pages"><a href="#selected" id="selected">'+tr('Selected','代表作')+'</a><a href="#full" id="full">'+tr('Full list','全部论文')+' ('+papers.length+')</a>'+scholar+'</div><small>'+tr('* Equal contribution','* 同等贡献')+'</small>'+records,
+teaching:head('Teaching','教学')+jumps([['sjtu','SJTU','上海交通大学'],['warwick','Warwick','华威大学'],['epfl','EPFL','洛桑联邦理工学院'],['tutorials','Tutorials','专题教程']])+head('Shanghai Jiao Tong University','上海交通大学','sjtu')+bi(md.parse(read('sjtu.en.md')),md.parse(read('sjtu.zh.md')))+head('University of Warwick','华威大学','warwick')+localized(file('warwick'))+head('EPFL · Teaching Assistant','洛桑联邦理工学院 · 助教','epfl')+localized(file('epfl'))+head('Tutorials','专题教程','tutorials')+file('tutorials'),
+flint:head('FLINT Lab','FLINT 研究组')+jumps([['about','About the Lab','研究组简介'],['people','People','成员'],['positions','Positions','招生信息']])+'<div class="lab">'+head('About the Lab','研究组简介','about')+bi(file('flint'),file('flint-cn'))+head('People','成员与指导经历','people')+'<div class="people">'+localized(file('people'))+'</div>'+head('Positions','招生信息','positions')+bi(md.parse(read('positions.en.md')),file('positions-zh'))+'</div>',
+blog:head('Blog','博客')+(posts.length?posts.map(p=>'<p><a href="'+p.slug+'.html">'+p.title+'</a></p>').join(''):tr('No posts yet.','暂无文章。')),
+services:head('Academic Service','学术服务')+localized(file('services'))+'<p><a href="workshop.html">NeurIPS 2024 · FITML</a> · <a href="StatsMLlib.html">StatsMLlib</a></p>',
+awards:head('Awards','荣誉与奖励')+file('awards')+head('Academic appointments','学术经历','appointments')+profiles,workshop:file('workshop'),FAIS:head('Warwick Foundation of AI Seminar','华威大学人工智能基础研讨会')+file('FAIS'),StatsMLlib:head('StatsMLlib','StatsMLlib')+file('StatsMLlib')}
+for(const p of posts)pages[p.slug]='<div class="article"><h2>'+p.title+'</h2>'+p.body+'</div>'

@@ -1,0 +1,2 @@
+- **Probability and Mathematical Statistics** · Autumn 2026 · Undergraduate course for electrical engineering students
+- **Regression Analysis and Linear Models** · Autumn 2026 · Doctoral course in statistics

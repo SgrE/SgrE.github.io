@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@retorquere/bibtex-parser": "^16.0.1",
+    "astro": "^6.4.8",
+    "katex": "^0.18.10",
+    "marked": "^18.4.2",
+    "marked-katex-extension": "^5.1.13"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  }
+}
