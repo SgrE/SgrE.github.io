@@ -1,0 +1,47 @@
+{
+  "labels": {
+    "pretraining": [
+      "LLM Pre-training",
+      "大模型预训练"
+    ],
+    "posttraining": [
+      "LLM Post-training",
+      "大模型后训练"
+    ],
+    "spaces": [
+      "Function Spaces",
+      "函数空间"
+    ],
+    "generalization": [
+      "Scaling of generalization",
+      "尺度泛化理论"
+    ],
+    "math": [
+      "AI4Math",
+      "AI与数学"
+    ]
+  },
+  "papers": {
+    "Wang2026FromSpectrat": "pretraining",
+    "Chen2026MuonSublates": "pretraining",
+    "Li2026AreParameter": "posttraining",
+    "Zhang2026LeanMarathon": "math",
+    "Li2026ShallowReLUN": "spaces, generalization",
+    "Lobo2026Howdoesfeatu": "spaces",
+    "Buna2026ComputeOptim": "pretraining, posttraining",
+    "Zhang2026StatisticalL": "math",
+    "Zhang2026DAGMathGraph": "math",
+    "Shi2026Canoverfitte": "generalization",
+    "Wang2025TheShapeofGe": "generalization",
+    "Zhang2025LoRAOneOneSt": "posttraining",
+    "Liu2024Learningwith": "spaces, generalization",
+    "Chen2024Highdimensio": "generalization",
+    "Chen2024Generalizati": "generalization",
+    "Zhu2023BenignOverfi": "generalization",
+    "Liu2022Onthedoubled": "generalization",
+    "Liu2021Generalizati": "spaces, generalization",
+    "Liu2021Kernelregres": "generalization",
+    "Liu2021Fastlearning": "spaces",
+    "Liu2021Analysisofle": "spaces"
+  }
+}

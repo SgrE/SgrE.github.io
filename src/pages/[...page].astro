@@ -1,10 +1,12 @@
 ---
+import {topicTabs} from '../publications.mjs'
 import {nav,pages,tr} from '../content.mjs'
 import '../style.css'
 import 'katex/dist/katex.min.css'
 export function getStaticPaths(){return Object.keys(pages).map(page=>({params:{page:page==="index"?undefined:page}}))}
 const page=Astro.params.page||"index"
 let content = pages[page]
+if(page==='publications') content=content.replace(/(<a [^>]*id="full"[^>]*>.*?<\/a>)/,match=>match+topicTabs)
 
 if (page === 'index') {
   const positions = []
@@ -66,10 +68,19 @@ document.getElementById('language').onclick=()=>{
 function filter(){
  if(!document.getElementById('full'))return
  const id=decodeURIComponent(location.hash.slice(1)),target=document.getElementById(id)
- const full=id==='full'||target?.tagName==='ARTICLE'||id.startsWith('year-')
- document.querySelectorAll('article[data-selected]').forEach(a=>a.hidden=!full&&a.dataset.selected!=='true')
+ const tabs=[...document.querySelectorAll('a[data-topic]')]
+ const active=tabs.find(a=>'topic-'+a.dataset.topic===id)
+ const full=!active&&(id==='full'||target?.tagName==='ARTICLE'||id.startsWith('year-'))
+ document.querySelectorAll('article[data-selected]').forEach(a=>{
+  a.hidden=active?!JSON.parse(a.dataset.topics).includes(active.dataset.topic):!full&&a.dataset.selected!=='true'
+ })
  document.querySelectorAll('[id^="year-"]').forEach(a=>a.hidden=!full)
- for(const x of ['full','selected'])document.getElementById(x).classList.toggle('active',full===(x==='full'))
+ const current=active||document.getElementById(full?'full':'selected')
+ for(const link of [document.getElementById('selected'),document.getElementById('full'),...tabs]){
+  link.classList.toggle('active',link===current)
+  if(link===current)link.setAttribute('aria-current','page')
+  else link.removeAttribute('aria-current')
+ }
  if(target?.tagName==='ARTICLE')target.scrollIntoView()
 }
 filter();window.addEventListener('hashchange',filter)

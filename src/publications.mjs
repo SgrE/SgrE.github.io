@@ -5,6 +5,7 @@ const data=parse(fs.readFileSync('content/publications.bib','utf8'))
 if(data.errors?.length) throw Error(JSON.stringify(data.errors))
 const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const clean=s=>escape(s?.replace(/[{}]/g,''))
+const {labels,papers:assignments}=JSON.parse(fs.readFileSync('content/topics.json','utf8'))
 const seen=new Set()
 export const papers=data.entries.map(({key,fields:f,verbatim:v,input})=>{
  if(seen.has(key)||!v.title||!f.author?.length)throw Error('Check BibTeX entry '+key)
@@ -25,6 +26,13 @@ export const papers=data.entries.map(({key,fields:f,verbatim:v,input})=>{
  if(!/^(https?:|files\/|\/)/.test(url))continue
  resources+='<a href="'+escape(url)+'">'+label+'</a>'
  }
- const bib=input.split('\n').filter(l=>!/^\s*(selected|tldr|preprint|distinction|equal|gif|code|project|blog|slides|poster|workshop|paper)\s*=/i.test(l)).join('\n').replace(/,\s*}$/,'\n}')
- return {key,year,pre,selected:v.selected==='true',html:'<article id="'+escape(key)+'"><b>'+clean(v.title)+'</b><div>'+names+'</div><i>'+venue+'</i> '+(v.distinction?'<strong>'+escape(v.distinction)+'</strong>':'')+'<div class="resources">'+resources+'<button data-toggle="bib">BibTeX</button>'+(v.tldr?'<button data-toggle="note">TL;DR</button>':'')+'</div><pre class="bib" hidden>'+escape(bib)+'</pre><p class="note" hidden>'+escape(v.tldr)+'</p></article>'}
+ const bib=input.split('\n').filter(l=>!/^\s*(topics?|selected|tldr|preprint|distinction|equal|gif|code|project|blog|slides|poster|workshop|paper)\s*=/i.test(l)).join('\n').replace(/,\s*}$/,'\n}')
+ const topics=(v.topic||v.topics||assignments[key]||'').split(/[,;]+/).map(x=>x.trim()).filter(Boolean)
+ return {key,year,pre,topics,selected:v.selected==='true',html:'<article data-topics="'+escape(JSON.stringify(topics))+'" id="'+escape(key)+'"><b>'+clean(v.title)+'</b><div>'+names+'</div><i>'+venue+'</i> '+(v.distinction?'<strong>'+escape(v.distinction)+'</strong>':'')+'<div class="resources">'+resources+'<button data-toggle="bib">BibTeX</button>'+(v.tldr?'<button data-toggle="note">TL;DR</button>':'')+'</div><pre class="bib" hidden>'+escape(bib)+'</pre><p class="note" hidden>'+escape(v.tldr)+'</p></article>'}
 }).sort((a,b)=>Number(!!b.pre)-Number(!!a.pre)||Number(b.year)-Number(a.year))
+
+const used=new Set(papers.flatMap(p=>p.topics))
+export const topicTabs=[...new Set([...Object.keys(labels),...used])].filter(t=>used.has(t)).map(topic=>{
+ const [en,zh]=Object.hasOwn(labels,topic)?labels[topic]:[topic,topic]
+ return `<a href="#topic-${encodeURIComponent(topic)}" data-topic="${escape(topic)}"><span class="en">${escape(en)}</span><span class="zh">${escape(zh)}</span></a>`
+}).join('')
