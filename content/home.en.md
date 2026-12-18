@@ -1,9 +1,6 @@
 ## About me
 
-I'm currently a tenure-track associate professor at Institute of Natural Sciences and School of Mathematical Sciences, Shanghai Jiao Tong University (SJTU). I lead [FLINT Lab](flint.html) where I serve as a PhD supervisor in School of Mathematical Sciences and School of Artificial Intelligence at SJTU. Besides, I have held a Global Visiting Professorship at the Technical University of Munich (TUM), Germany, and have served as an honorary associate professor at the University of Warwick, UK. Previously, I was an assistant professor at Department of Computer Science, University of Warwick, and affiliated at [DIMAP](https://warwick.ac.uk/fac/cross_fac/dimap/). Before my faculty position, I was a postdoc researcher at KU Leuven and EPFL from 2019 to 2023, respectively. I received my Bachelor’s degree in Automation from Harbin Institute of Technology in 2014 and my PhD degree from Shanghai Jiao Tong University in 2019. 
-
-[Speaker bio](files/bio.text) · [Honors & Awards](research.html#honors) · [Academic Service](talks.html#service)
-
+I'm currently a tenure-track associate professor at Institute of Natural Sciences and School of Mathematical Sciences, Shanghai Jiao Tong University (SJTU). I lead [FLINT Lab](flint.html) where I serve as a PhD supervisor in School of Mathematical Sciences and School of Artificial Intelligence at SJTU. Besides, I have held a Global Visiting Professorship at the Technical University of Munich (TUM), Germany, and have served as an honorary associate professor at the University of Warwick, UK. Previously, I was an assistant professor at Department of Computer Science, University of Warwick, and affiliated at [DIMAP](https://warwick.ac.uk/fac/cross_fac/dimap/). Before my faculty position, I was a postdoc researcher at KU Leuven and EPFL from 2019 to 2023, respectively. I received my Bachelor’s degree in Automation from Harbin Institute of Technology in 2014 and my PhD degree from Shanghai Jiao Tong University in 2019. [Speaker bio](files/bio.text)
 
 ## Research Interests
 

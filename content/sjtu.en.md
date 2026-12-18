@@ -1,2 +1,3 @@
-- **Probability and Mathematical Statistics** · Autumn 2026 · Undergraduate course for electrical engineering students
+- **Probability and Mathematical Statistics** · Autumn 2026 · Undergraduate course for SEIEE students
 - **Regression Analysis and Linear Models** · Autumn 2026 · Doctoral course in statistics
+- **Multi-modal and Large Language Models** · Spring 2027 · Graduate course in statistics
