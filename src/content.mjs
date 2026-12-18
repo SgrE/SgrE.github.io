@@ -5,6 +5,9 @@ import {papers} from './publications.mjs'
 const md=new Marked(math({throwOnError:false,nonStandard:true}))
 const read=f=>fs.readFileSync('content/'+f,'utf8')
 const file=f=>read(f+'.html')
+const markdown=name=>md.parse(read(name+'.md'))
+// Prefer Markdown for courses that have already been migrated.
+const course=name=>localized(fs.existsSync('content/'+name+'.md') ? markdown(name) : file(name))
 export const tr=(en,zh)=>'<span class="en">'+en+'</span><span class="zh">'+zh+'</span>'
 const bi=(en,zh)=>'<div class="en">'+en+'</div><div class="zh">'+zh+'</div>'
 const head=(en,zh,id='')=>'<h2 id="'+id+'">'+tr(en,zh)+'</h2>'
@@ -52,12 +55,11 @@ research:head('Research','研究','overview')
   +head('Honors & Awards','荣誉与奖励','honors')+file('awards'),
 talks:head('Talks','学术报告','talks')
   +jumps([['slides','Talk slides','报告幻灯片'],['tutorials','Tutorials','专题教程'],['service','Academic Service','学术服务']])
-  +'<div id="slides">'+file('talks')+'</div>'
-  +head('Tutorials','专题教程','tutorials')+file('tutorials')
-  +head('Academic Service','学术服务','service')+localized(file('services'))
-  +'<p><a href="FAIS.html">Warwick Foundation of AI Seminar ↗</a></p>',
-publications:head('Publications','论文')+'<div class="pages"><a href="#selected" id="selected">'+tr('Selected','Selected')+'</a><a href="#full" id="full">'+tr('More','More')+' ('+papers.length+')</a>'+scholar+'</div><small>'+tr('* Equal contribution','* 同等贡献')+'</small>'+records,
-teaching:head('Teaching','教学')+jumps([['sjtu','SJTU','上海交通大学'],['warwick','Warwick','华威大学'],['epfl','EPFL','洛桑联邦理工学院']])+head('Shanghai Jiao Tong University · Instructor','上海交通大学 · 授课教师','sjtu')+bi(md.parse(read('sjtu.en.md')),md.parse(read('sjtu.zh.md')))+head('University of Warwick · Instructor','华威大学 · 授课教师','warwick')+localized(md.parse(read('warwick.md')))+head('EPFL · (Teaching Assistant)','洛桑联邦理工学院 · 助教','epfl')+localized(md.parse(read('epfl.md'))),
+  +'<div id="slides">'+markdown('talks')+'</div>'
+  +head('Tutorials','专题教程','tutorials')+markdown('tutorials')
+  +head('Academic Service','学术服务','service')+localized(markdown('services')),
+publications:head('Publications','论文')+'<div class="pages"><a href="#selected" id="selected">'+tr('Selected','代表作')+'</a><a href="#full" id="full">'+tr('Full list','全部论文')+' ('+papers.length+')</a>'+scholar+'</div><small>'+tr('* Equal contribution','* 同等贡献')+'</small>'+records,
+teaching:head('Teaching','教学')+jumps([['sjtu','SJTU','上海交通大学'],['warwick','Warwick','华威大学'],['epfl','EPFL','洛桑联邦理工学院']])+head('Shanghai Jiao Tong University','上海交通大学','sjtu')+bi(md.parse(read('sjtu.en.md')),md.parse(read('sjtu.zh.md')))+head('University of Warwick','华威大学','warwick')+course('warwick')+head('EPFL · Teaching Assistant','洛桑联邦理工学院 · 助教','epfl')+course('epfl'),
 flint:head('FLINT Lab','FLINT 研究组')+jumps([['people','People','成员'],['positions','Positions','招生信息']])+'<div class="lab">'+head('People','成员与指导经历','people')+'<div class="people">'+localized(file('people'))+'</div>'+head('Positions','招生信息','positions')+bi(md.parse(read('positions.en.md')),file('positions-zh'))+'</div>',
 blog:head('Blog','博客')+(posts.length?posts.map(p=>'<p><a href="'+p.slug+'.html">'+p.title+'</a></p>').join(''):tr('No posts yet.','暂无文章。')),
 
