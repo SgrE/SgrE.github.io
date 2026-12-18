@@ -8,13 +8,13 @@
       "LLM Post-training",
       "大模型后训练"
     ],
-    "spaces": [
-      "Function Spaces",
-      "函数空间"
-    ],
     "generalization": [
       "Scaling of generalization",
       "尺度泛化理论"
+    ],
+    "spaces": [
+      "Function space theory",
+      "函数空间"
     ],
     "math": [
       "AI4Math",
