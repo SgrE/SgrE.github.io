@@ -1,9 +1,11 @@
-### CS416 — Optimisation methods (2024-2025, 2025-2026)
+In the UK, I obtained the [Advance HE Fellowship Certificate](files/FHEA.pdf) in recognition of attainment against the Professional Standards Framework for teaching and learning support in higher education.
 
-### CS147 — Discrete Mathematics and Its Applications 2 (2023-2024 with Dr. Ramanujan Sridharan, 2024-2025 with Dr. Sayan Bhattacharya)
+- **CS416 Optimisation methods** · (2024-2025, 2025-2026) · Year 4 undergraduate students in CS and Math
+- **CS147 — Discrete Mathematics and Its Applications 2** · (2023-2024 with Dr. Ramanujan Sridharan, 2024-2025 with Dr. Sayan Bhattacharya) · Year 1 undergraduate students in CS and Math
+
 
 <details>
-<summary>Lecture notes (2023–2024)</summary>
+<summary>CS147 Lecture slides (2023–2024)</summary>
 
 1. [Introduction to this module](files/CS147/lecture-1.pdf)
 2. [Big-O notation](files/CS147/lecture-2.pdf)
