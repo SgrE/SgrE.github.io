@@ -1,0 +1,1 @@
+- **[EE-556 Mathematics of data](https://www.epfl.ch/labs/lions/teaching/ee-556-mathematics-of-data-from-theory-to-computation/)** · (2022-2023) · graduate students in EE and CS
