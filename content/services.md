@@ -12,15 +12,11 @@
 
 ### Area Chair
 
-- NeurIPS, ICML
-- ICLR
-- AISTATS
+- NeurIPS, ICML, ICLR, AISTATS, UAI
 
 ### Funding reviewers
 
-- NSFC
-- UK EPSRC
-- HK RGC
+- NSFC, UK EPSRC, HK RGC
 
 ### Program Committee Member/Conference Reviewers
 
@@ -31,4 +27,7 @@
 
 - Mathematics of Computation (AMS), AoS, JMLR etc.
 
-[Warwick Foundation of AI Seminar ↗](FAIS.html)
+
+### Seminar organizer
+
+- [Warwick Foundation of AI Seminar ↗](FAIS.html) (previous)
