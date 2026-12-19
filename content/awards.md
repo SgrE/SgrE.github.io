@@ -1,0 +1,9 @@
+- 2024 [AAAI New Faculty Highlights Award](https://aaai.org/aaai-conference/nfh-24-program/)
+- 2024 [DAAD AInet Fellowship](https://www.daad.de/en/the-daad/postdocnet/details-and-application/)
+- 2023 [Rising Stars in AI Symposium at KAUST 2023](https://cemse.kaust.edu.sa/ai/aii-symp-2023)
+- 2023 [Notable Reviewer](https://iclr.cc/Conferences/2023/Reviewers) for ICLR 2023
+- 2019 Excellent Doctoral Dissertation Award by China Society of Image and Graphics (CSIG) （中国图象图形学会优秀博士论文奖）
+- 2019 Excellent Doctoral Dissertation Award Finalist by Shanghai Jiao Tong University (SJTU), China （上海交通大学优秀博士论文提名奖）
+- 2019 上海市优秀毕业生
+- 2018 上海交通大学第三届“学术之星”
+- 2016, 2017, 2018 China National Scholarship for Doctoral Students (博士生国家奖学金)

@@ -33,6 +33,4 @@
 
 - **[StatsMLlib](https://statsmllib.github.io/)** 是基于 Lean 4 的概率论、统计学与机器学习形式化数学库。[项目介绍](StatsMLlib.html)
 - **[AI4SLT](https://arxiv.org/abs/2602.02285)** 从经验过程理论出发，研究如何在 Lean 4 中形式化统计学习理论的证明。
-- **[LeanMarathon](https://arxiv.org/abs/2606.05400)** 研究如何在 Lean 中形式化长篇数学证明。
 
-我的研究曾获国家自然科学基金面上项目、英国皇家学会和谷歌的资助。
