@@ -60,7 +60,7 @@ talks:head('Talks','学术报告','talks')
   +head('Academic Service','学术服务','service')+localized(markdown('services')),
 publications:head('Publications','论文')+'<div class="pages"><a href="#selected" id="selected">'+tr('Selected','代表作')+'</a><a href="#full" id="full">'+tr('Full list','全部论文')+' ('+papers.length+')</a>'+scholar+'</div><small>'+tr('* Equal contribution','* 同等贡献')+'</small>'+records,
 teaching:head('Teaching','教学')+jumps([['sjtu','SJTU','上海交通大学'],['warwick','Warwick','华威大学'],['epfl','EPFL','洛桑联邦理工学院']])+head('Shanghai Jiao Tong University','上海交通大学','sjtu')+bi(md.parse(read('sjtu.en.md')),md.parse(read('sjtu.zh.md')))+head('University of Warwick','华威大学','warwick')+course('warwick')+head('EPFL · Teaching Assistant','洛桑联邦理工学院 · 助教','epfl')+course('epfl'),
-flint:head('FLINT Lab','FLINT 研究组')+jumps([['people','People','成员'],['positions','Positions','招生信息']])+'<div class="lab">'+head('People','成员与指导经历','people')+'<div class="people">'+localized(markdown('people'))+'</div>'+head('Positions','招生信息','positions')+bi(md.parse(read('positions.en.md')),markdown('positions.zh'))+'</div>',
+flint:head('FLINT Lab','FLINT 研究组')+jumps([['people','People','成员'],['positions','Positions','招生信息']])+'<div class="lab">'+head('People','成员与指导经历','people')+'<div class="people">'+bi(markdown('people.en'),markdown('people.zh'))+'</div>'+head('Positions','招生信息','positions')+bi(md.parse(read('positions.en.md')),markdown('positions.zh'))+'</div>',
 blog:head('Blog','博客')+(posts.length?posts.map(p=>'<p><a href="'+p.slug+'.html">'+p.title+'</a></p>').join(''):tr('No posts yet.','暂无文章。')),
 
 workshop:file('workshop'),FAIS:head('Warwick Foundation of AI Seminar','华威大学人工智能基础研讨会')+file('FAIS'),StatsMLlib:head('StatsMLlib','StatsMLlib')+file('StatsMLlib')}
