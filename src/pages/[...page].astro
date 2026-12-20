@@ -69,20 +69,20 @@ try{let lang=new URLSearchParams(location.search).get('lang')||localStorage.getI
 .B main.flint-page>.flint-brand{max-width:380px;margin:6px auto 0}
 .B main.flint-page>.lab>#people{margin-top:0}
 }
-.B footer.home-credit{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 15px}
-.B footer.home-credit>small{justify-self:center;color:#68717a;font-size:13px;letter-spacing:.02em;white-space:nowrap}
-.B footer.home-credit>div{justify-self:end;text-align:right}
-@media(max-width:760px){
-.B footer.home-credit{grid-template-columns:1fr auto}
-.B footer.home-credit>small{grid-column:1/-1;grid-row:2}
+.B footer.site-credit{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 15px}
+.B footer.site-credit>small{justify-self:center;color:#68717a;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.B footer.site-credit>div{justify-self:end;text-align:right}
+@media(max-width:850px){
+.B footer.site-credit{grid-template-columns:1fr auto}
+.B footer.site-credit>small{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:460px){
-.B footer.home-credit{display:flex;flex-direction:column;align-items:center;gap:5px}
-.B footer.home-credit>small{order:3}
+.B footer.site-credit{display:flex;flex-direction:column;align-items:center;gap:5px}
+.B footer.site-credit>small{order:3}
 }
 </style>
-<footer class={page === 'index' ? 'home-credit' : undefined}><a href="index.html">Fanghui Liu · SJTU</a>
-{page === 'index' && <small set:html={tr('Co-designed by GPT-6.3 Astra', '由 GPT-6.3 Astra 共同设计')} />}
+<footer class="site-credit"><a href="index.html">Fanghui Liu · SJTU</a>
+<small set:html={tr('Co-designed by GPT-6.3 Astra Medium', '由 GPT-6.3 Astra Medium 共同设计')} />
 <div><a href="research.html#honors" set:html={tr('Honors & Awards','荣誉与奖励')}/>　<a href="talks.html#service" set:html={tr('Academic Service','学术服务')}/></div></footer>
 </div>
 <script is:inline>
