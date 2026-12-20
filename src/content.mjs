@@ -39,10 +39,11 @@ function researchSections(){
   const sections=lang=>read('research.'+lang+'.md').trim().split(/(?=^### )/m)
   const en=sections('en'),zh=sections('zh')
   if(en.length!==zh.length)throw Error('Check bilingual research headings')
-  return en.map((section,i)=>{
-    const id=['foundations','technical-science','earlier','projects'][i]||'topic-'+i
+  const blocks=en.map((section,i)=>{
+    const id=['foundations','technical-science','modeling','earlier','projects'][i]||'topic-'+i
     return '<section id="'+id+'" style="scroll-margin-top:20px">'+bi(md.parse(section),md.parse(zh[i]))+'</section>'
-  }).join('')
+  })
+  return '<link rel="stylesheet" href="research-columns.css"><div class="directions">'+blocks.slice(0,2).join('')+'</div>'+blocks.slice(2).join('')+'<script defer src="training-clock.js"></script>' 
 }
 export const pages={
 index:`<div class="grid"><aside class="profile"><img src="images/me.jpg" alt="Fanghui Liu"><div><div class="role">${tr('Associate Professor','长聘教轨副教授')}</div>${tr('Institute of Natural Sciences<br>School of Mathematical Sciences<br>Shanghai Jiao Tong University','上海交通大学<br>自然科学研究院<br>数学科学学院')}<div class="links">${mail}${scholar}<a href="flint.html">FLINT Lab</a></div></div></aside><div class="bodycopy">${md.parse(read('home.en.md')).replaceAll('<h2>','<h2 class="en">').replaceAll('<p>','<p class="en">')}${md.parse(read('home.zh.md')).replaceAll('<h2>','<h2 class="zh">').replaceAll('<p>','<p class="zh">')}</div></div>

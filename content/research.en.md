@@ -1,22 +1,32 @@
-### Mathematical foundations of modern machine learning
+### Mathematics of Machine Learning
 
-Which functions can a neural network learn efficiently from a finite sample? I study this question through **function spaces, approximation theory and statistical learning theory**. I am particularly interested in how generalization changes as we scale the sample size, model width and norm constraints, and when statistical efficiency comes at a high computational cost.
+<p class="question">Which functions can neural networks learn efficiently from finite samples?</p>
 
-<a href="images/RS_mini.jpg" target="_blank" rel="noopener noreferrer"><img src="images/RS_mini.jpg" width="3207" height="882" loading="lazy" alt="Statistical and computational trade-offs across function spaces, from RKHS to Sobolev spaces" style="display:block;width:100%;max-width:100%;height:auto;margin:1.2rem auto"></a>
+<a href="images/RS_mini.jpg" target="_blank" rel="noopener noreferrer"><img src="images/RS_mini.jpg" width="3207" height="882" loading="lazy" alt="Statistical and computational trade-offs across function spaces, from RKHS to Sobolev spaces"></a>
 
-Selected work · [Learning beyond RKHSs](https://arxiv.org/abs/2404.18769) · [The shape of generalization](https://arxiv.org/abs/2502.01585) · [Feature learning and function spaces](https://arxiv.org/abs/2605.17718)
+I study this question through **function spaces, approximation theory and statistical learning theory**. I am particularly interested in how generalization changes as we scale the sample size, model width and norm constraints, and when statistical efficiency comes at a high computational cost.
 
-### LLM pre-training as a technical science
+Selected work
 
-Suppose we resume training twice from the same checkpoint, with different learning rates or batch sizes. **Can we predict how the two loss curves will diverge before running either experiment?**
+- [Learning beyond RKHSs](https://arxiv.org/abs/2404.18769)
+- [The shape of generalization](https://arxiv.org/abs/2502.01585)
+- [Feature learning and function spaces](https://arxiv.org/abs/2605.17718)
+
+### Science of LLM Pre-training
+
+<p class="question">How does training loss change when we vary the learning rate or batch size?</p>
+
+<div data-training-clock data-lang="en"><a href="https://yichenblue.github.io/power-laws/#training-clock-animation">View the interactive figure</a></div>
+
+Selected work · [Scaling laws and joint schedules](https://arxiv.org/abs/2609.40148) · [Muon and the edge of stability](https://arxiv.org/abs/2609.34915) · [CSIAM position talk (in Chinese)](files/CSIAM_Position_talk.pdf) · [Interactive figure](https://yichenblue.github.io/power-laws/#training-clock-animation)
+
+### A technical science perspective on LLM pre-training
+
+Consider two runs that start from the same checkpoint but use different training schedules. What information about the past do we need to model their future loss curves?
 
 I draw on Qian Xuesen’s 1957 essay on technical science (《论技术科学》). For me, the central task is to **understand the problem and build a model**. In the example above, that means deciding what we need to know about the training history, which quantities we can measure, and which details we can safely leave out.
 
 I use mathematical analysis, computation and experiments to test these choices. One test is to fit a model on one training schedule, freeze its parameters and predict the loss under a different schedule. Where the prediction fails can tell us what the model missed. The goal is to understand how scaling laws arise and to guide the choice of training schedules under a fixed compute budget.
-
-<a href="files/3+3+2.gif" target="_blank" rel="noopener noreferrer"><img src="files/3+3+2.gif" width="1100" height="740" loading="lazy" alt="From optimizer steps to intrinsic time: training curves under different learning rate and batch size schedules on OpenWebText (300M model)" style="display:block;width:100%;max-width:660px;height:auto;margin:1.2rem auto"></a>
-
-Selected work · [Scaling laws and joint schedules](https://arxiv.org/abs/2609.40148) · [Muon and the edge of stability](https://arxiv.org/abs/2609.34915) · [CSIAM position talk (in Chinese)](files/CSIAM_Position_talk.pdf)
 
 ### Earlier work
 
