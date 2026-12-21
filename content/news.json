@@ -1,6 +1,6 @@
 [
  ["2027.09","Co-organize the “Mathematical Foundations of Modern Machine Learning” workshop project at the Tianyuan Mathematics Center with Weijie Su, Lei Wu and Zhenyu Liao.","作为召集人与苏炜杰、吴磊、廖振宇共同组织天元数学中心“现代机器学习的数理基础”研讨会项目"],
- ["2026. 12","Our paper on [LLM pre-training via 3+3+2 scaling laws](https://openreview.net/forum?id=GoSRUxAijd) was accepted at ICLR'27.","我们关于[大模型预训练的3+3+2尺度律](https://arxiv.org/abs/2602.02285)的论文被 ICLR'27录用。"],
+ ["2026. 12","Our paper on [LLM pre-training via 3+3+2 scaling laws](https://openreview.net/forum?id=GoSRUxAijd) was accepted at ICLR'27.","我们关于[大模型预训练的3+3+2尺度律](https://openreview.net/forum?id=GoSRUxAijd)的论文被 ICLR'27录用。"],
  ["2026.09","Two papers on [feature learning](https://arxiv.org/abs/2605.17718) and [compute allocation for pre-training and fine-tuning](publications.html#Buna2026ComputeOptim) were accepted at NeurIPS.","两篇关于[特征学习的函数空间](https://arxiv.org/abs/2605.17718)与[预训练和微调算力分配](publications.html#Buna2026ComputeOptim)的论文被 NeurIPS’26 录用。"],
  ["2026.07","Co-organize one workshop on [Mathematical foundations of modern machine learning](https://ml-math-2026.github.io/) with Lei Wu and Kun Yuan from Peking University.", "与北京大学吴磊、袁坤共同组织现代机器学习的数学理论研讨会。"],
  ["2026. 05","Our paper on [formalizing statistical learning theory in Lean 4](https://arxiv.org/abs/2602.02285) was accepted at ICML'26.","我们关于[在 Lean 4 中形式化统计学习理论](https://arxiv.org/abs/2602.02285)的论文被 ICML'26录用。"]
