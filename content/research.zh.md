@@ -39,7 +39,7 @@
 主持
 
 - 2027-2030 国家自然科学基金面上项目（12671631）：范数容量驱动的泛化分析：函数空间刻画与大模型微调
-- 2027-2028 国家自然科学基金 欧洲青年科研人员来华交流项目（W2644002）：机器学习中尺度泛化理论，与[Bruno Loureiro](https://brloureiro.github.io/)共同主持
+- 2027-2028 国家自然科学基金 面向全球的科学研究基金项目（W2644002）：机器学习中尺度泛化理论，Co-PI: [Bruno Loureiro](https://brloureiro.github.io/)
 
 - **[StatsMLlib](https://statsmllib.github.io/)** 是基于 Lean 4 的概率论、统计学与机器学习形式化数学库。[项目介绍](StatsMLlib.html)
 - **[AI4SLT](https://arxiv.org/abs/2602.02285)** 从经验过程理论出发，研究如何在 Lean 4 中形式化统计学习理论的证明。
