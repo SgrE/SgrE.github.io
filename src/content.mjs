@@ -48,7 +48,8 @@ function researchSections(){
 export const pages={
 index:`<div class="grid"><aside class="profile"><img src="images/me.jpg" alt="Fanghui Liu"><div><div class="role">${tr('Associate Professor','长聘教轨副教授')}</div>${tr('Institute of Natural Sciences<br>School of Mathematical Sciences<br>Shanghai Jiao Tong University','上海交通大学<br>自然科学研究院<br>数学科学学院')}<div class="links">${mail}${scholar}<a href="flint.html">FLINT Lab</a></div></div></aside><div class="bodycopy">${md.parse(read('home.en.md')).replaceAll('<h2>','<h2 class="en">').replaceAll('<p>','<p class="en">')}${md.parse(read('home.zh.md')).replaceAll('<h2>','<h2 class="zh">').replaceAll('<p>','<p class="zh">')}</div></div>
 <section class="wide">${head('Recent News','近期动态','news')}${news}</section>
-<details open id="genealogy"><summary style="font-size:23px;font-weight:600;color:#202936;margin-bottom:12px">${tr('Academic Genealogy','学术谱系')}</summary>${file('genealogy')}</details>
+<details open id="genealogy"><summary style="font-size:23px;font-weight:600;color:#202936;margin-bottom:12px">${tr('Academic Genealogy <small style="color:#888;font-weight:400">(Easter Egg)</small>',
+   '学术谱系 <small style="color:#888;font-weight:400">（彩蛋）</small>')}</summary>${file('genealogy')}</details>
 <div id="visitors">${head('Visitors','访客','visitor-heading')}<div class="map"><script id="mapmyvisitors" async src="${read('visitor.txt')}"></script></div></div>`,
 research:head('Research','研究','overview')
   +jumps([['foundations','Learning theory','学习理论'],['technical-science','LLM pre-training','大模型预训练'],['earlier','Earlier work','此前的研究'],['projects','Projects & Funding','科研项目与资助'],['honors','Honors & Awards','荣誉与奖励']])
