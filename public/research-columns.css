@@ -1,14 +1,3 @@
-
-.directions{display:grid;grid-template-columns:1.22fr 1fr;gap:40px;border-block:1px solid #d6d3ce;padding:4px 0 22px;margin-top:22px}
-.directions section{min-width:0}
-.B .directions h3{margin:18px 0 9px;font-size:23px}
-.B .directions .question{line-height:1.48;min-height:3em;font-style:italic;color:#444;margin:0 0 16px}
-html[lang=zh] .directions .question{font-style:normal}
-.B .directions .visual img{margin:0 auto!important}
-.B .directions .visual{margin:0 0 18px}
-.B .directions .reading{font-size:16px;line-height:1.6;margin:0}
-.B #modeling{padding:4px 0 10px;border-bottom:1px solid #d6d3ce}
-@media(max-width:920px){.directions{grid-template-columns:1fr;gap:8px}.B .directions .question{min-height:0}.B #technical-science{border-top:1px solid #d6d3ce;padding-top:5px}}
 /* Measured curves retain the paper palette; the figure shares the article surface. */
 [data-training-clock] { margin:0; }
 .training-clock { --tc-ink:var(--research-ink,#253746); --tc-muted:var(--research-muted,#5b6b79); --tc-rule:var(--research-rule,#dce4eb); --tc-accent:var(--research-link,#215e9c); --tc-paper:var(--research-paper,#fff); --tc-wash:var(--research-wash,#f2f6fa); background:transparent; color:var(--tc-ink); border:0; border-radius:0; font:400 14px/1.5 var(--research-sans,sans-serif); }
@@ -114,6 +103,90 @@ html[lang=zh] .directions .question{font-style:normal}
 .training-clock__svg text,.training-clock__svg .tc-layer-label{font-size:11px}
 .training-clock__svg .tc-axis-label{font-size:12px}
 .training-clock .training-clock__transport{padding:0 0 8px}
-.B #technical-science p:last-child,.B #foundations p:last-child{font-size:16px;margin-top:12px}
-.B #foundations img{display:block;width:100%;height:auto;margin:22px auto}
+
+
 @container(max-width:390px){.training-clock .training-clock__stage{font-size:11px}.training-clock__count{display:none}.training-clock .training-clock__badge{display:none!important}.training-clock .training-clock__legend{font-size:11px}}
+
+.B #wrap{width:min(1380px,92%)}
+.B nav,.training-clock,#phi-component{font-family:Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+.B h1,.B h2,.B .topic h3,.works h4{font-family:Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC',serif}
+.B .pages{margin:15px 0 18px;gap:8px clamp(16px,2vw,32px);font-size:17px;line-height:1.6}
+.B header{padding:29px 0 22px}
+.B h2#overview{font-size:29px;margin:24px 0 0}
+.B .topics{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,3.8fr);column-gap:clamp(24px,2.6vw,42px);border-block:1px solid #cbd0d3;margin:0;padding:25px 0 24px}
+.B .topic{display:grid;grid-template-rows:subgrid;grid-row:span 4;min-width:0;scroll-margin-top:18px}
+.B .topic h3{margin:0 0 12px;line-height:1.32;font-size:clamp(20px,1.65vw,24px);color:#212a34}
+.B .topic p.question{line-height:1.6;font-size:clamp(16px,1.24vw,18px);margin:0 0 16px;text-wrap:pretty}
+.B .picture{min-width:0;align-self:start}
+#zoom{display:block;width:100%;cursor:zoom-in}
+#zoom img{display:block;width:100%;height:auto;margin:0}
+#enlarged{position:fixed;max-height:98dvh;padding:8px 14px 14px;max-width:96vw;color:var(--ink);border:0}
+#enlarged::backdrop{background:#13253599}
+#enlarged img{display:block;width:auto;max-width:100%;max-height:86dvh;margin:auto}
+#enlarged form{display:flex;justify-content:flex-end}
+#enlarged button{font-size:28px;line-height:1;width:36px;height:36px}
+.B .topic .picture>div>p{margin:15px 0 0;line-height:1.68;font-size:clamp(15px,1.16vw,17px)}
+.B .works h4{margin:19px 0 6px;font-size:17px;line-height:1.45;color:#242c33}
+.B .works ul{padding:0 0 0 1.1em;margin:0;font-size:16px;line-height:1.58}
+.B .works li{margin:3px 0}
+.B .works li::marker{font-size:.74em;color:#566677}
+.B #modeling{padding:2px 0 12px;border-bottom:1px solid #d6d3ce}
+.B #modeling p,.B #earlier p{max-width:76em}
+.B .training-clock__fact{line-height:1.5!important}
+.B .training-clock__navigation{margin-top:1px}
+.B .training-clock__stage{overflow-wrap:normal}
+.B .training-clock__transport{border-top:1px solid var(--tc-rule);padding-top:7px}
+.B .training-clock__svg{display:block;width:100%}
+.B .training-clock__legend{min-height:74px}
+.B .training-clock{--research-sans:Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+.B .training-clock .training-clock__note{gap:10px}
+.B .training-clock__stage[aria-pressed=true]{font-weight:650}
+.B .topic :focus-visible{outline-offset:3px}
+html[lang=zh] .en,html[lang=en] .zh{display:none!important}
+@media(max-width:1120px){
+.B #wrap{width:94%}
+.B .topics{column-gap:20px;grid-template-columns:minmax(0,3fr) minmax(0,3.15fr) minmax(0,3.65fr)}
+.B nav{gap:10px 14px}
+.B .works ul{font-size:15px}
+}
+@media(max-width:960px){
+.B #wrap{width:min(92%,780px)}
+.B .topics{display:block;padding:0}
+.B .topic{display:block;padding:24px 0}
+.B .topic+.topic{border-top:1px solid #ccd2d5}
+.B .topic .picture{max-width:510px;margin:0 auto}
+.B .topic#technical-science .picture{max-width:590px}
+.B .topic .picture>div>p{font-size:16px}
+.B .topic h3{font-size:22px}
+.B .topic p.question{margin-bottom:15px;font-size:17px}
+.B header{display:block;padding:22px 0 16px}
+.B header nav{margin-top:14px}
+.B .pages{font-size:16px;gap:6px 18px}
+.B h2#overview{font-size:26px;margin-top:23px}
+.B .works ul{font-size:16px}
+}
+@media(max-width:600px){
+.B #wrap{width:91%}
+.B .pages{gap:6px 14px;margin:13px 0 17px;font-size:15px}
+.B header nav{gap:10px 15px;font-size:14px}
+.B .topic h3{font-size:21px}
+.B .topic p.question{font-size:16px}
+.B h1{font-size:28px}
+.B h2#overview{font-size:24px}
+.B .topic{padding:20px 0}
+}
+@media(max-width:370px){.B #wrap{width:93%}.B header nav{gap:7px 11px}.B .pages{gap:6px 12px}}
+@supports not (grid-template-rows:subgrid){.B .topic{display:flex;flex-direction:column}.B .works{margin-top:auto}}
+.B .topic p.question{text-wrap:balance}
+.B .topic .picture>div>p{text-wrap:pretty}
+@container(min-width:418px){
+.training-clock .training-clock__legend{font-size:13px}
+.training-clock .training-clock__stage{font-size:13px}
+.training-clock__svg text,.training-clock__svg .tc-layer-label{font-size:12px}
+.training-clock__svg .tc-axis-label{font-size:13px}
+}
+@media(max-width:1100px){.B header h1{white-space:nowrap}.B header nav{justify-content:flex-end}}
+@media(max-width:960px){.B header nav{justify-content:flex-start}}
+html,body{background:#fff}
+.B .works>div{display:flow-root}
+html[lang=zh] .B .topic p.question{text-wrap:pretty}

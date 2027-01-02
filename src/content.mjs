@@ -35,15 +35,54 @@ const prefix=group!==prev?head(group,p.pre?'预印本':group,'year-'+group):''
 prev=group
 return prefix+p.html.replace('<article ','<article data-selected="'+p.selected+'" ')
 }).join('')
-function researchSections(){
-  const sections=lang=>read('research.'+lang+'.md').trim().split(/(?=^### )/m)
-  const en=sections('en'),zh=sections('zh')
-  if(en.length!==zh.length)throw Error('Check bilingual research headings')
-  const blocks=en.map((section,i)=>{
-    const id=['foundations','technical-science','modeling','earlier','projects'][i]||'topic-'+i
-    return '<section id="'+id+'" style="scroll-margin-top:20px">'+bi(md.parse(section),md.parse(zh[i]))+'</section>'
+// The first three ### sections are the columns. In each of them the first
+// paragraph is the question. The optional text before #### is the caption.
+function researchSections() {
+  const sections = lang => read('research.' + lang + '.md').trim().split(/(?=^### )/m)
+  const en = sections('en'), zh = sections('zh')
+  if (en.length !== zh.length || en.length < 6) {
+    throw new Error('Check the ### headings in research.en.md and research.zh.md')
+  }
+
+  const column = text => {
+    const [body, works] = text.trim().split(/(?=^#### )/m)
+    const [title, question, ...caption] = body.trim().split(/\r?\n\s*\r?\n/)
+    if (!question || !works) throw new Error('Missing question or #### heading in ' + title)
+    return {
+      title: md.parseInline(title.replace(/^### +/, '')),
+      question: md.parseInline(question.trim()),
+      caption: md.parse(caption.join('\n\n')),
+      works: md.parse(works)
+    }
+  }
+  const clock = lang => '<div data-training-clock data-lang="' + lang + '">' +
+    '<a href="https://yichenblue.github.io/power-laws/#training-clock-animation">' +
+    (lang === 'zh' ? '查看交互图' : 'View the interactive figure') + '</a></div>'
+  const plots = [
+    ['foundations', '<button type="button" id="zoom" aria-haspopup="dialog">' +
+      '<img src="function-spaces-vertical.svg" width="1000" height="1200" ' +
+      'alt="Statistical and computational efficiency across function spaces"></button>'],
+    ['scaling', fs.readFileSync('src/research-phi.html', 'utf8')],
+    ['technical-science', bi(clock('en'), clock('zh'))]
+  ]
+  const columns = plots.map(([id, figure], i) => {
+    const a = column(en[i]), b = column(zh[i])
+    return '<section class="topic" id="' + id + '">' +
+      '<h3>' + tr(a.title, b.title) + '</h3>' +
+      '<p class="question">' + tr(a.question, b.question) + '</p>' +
+      '<div class="picture">' + figure + bi(a.caption, b.caption) + '</div>' +
+      '<div class="works">' + bi(a.works, b.works) + '</div></section>'
   })
-  return '<link rel="stylesheet" href="research-columns.css"><div class="directions">'+blocks.slice(0,2).join('')+'</div>'+blocks.slice(2).join('')+'<script defer src="training-clock.js"></script>' 
+  const remaining = en.slice(plots.length).map((section, i) => {
+    const id = ['modeling', 'earlier', 'projects'][i] || 'topic-' + (i + plots.length)
+    return '<section id="' + id + '" style="scroll-margin-top:20px">' +
+      bi(md.parse(section), md.parse(zh[i + plots.length])) + '</section>'
+  })
+  return '<link rel="stylesheet" href="research-columns.css">' +
+    '<div class="topics">' + columns.join('') + '</div>' +
+    '<dialog id="enlarged"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog>' +
+    remaining.join('') +
+    '<script defer src="research-figures.js"></script><script defer src="training-clock.js"></script>'
 }
 export const pages={
 index:`<div class="grid"><aside class="profile"><img src="images/me.jpg" alt="Fanghui Liu"><div><div class="role">${tr('Associate Professor','长聘教轨副教授')}</div>${tr('Institute of Natural Sciences<br>School of Mathematical Sciences<br>Shanghai Jiao Tong University','上海交通大学<br>自然科学研究院<br>数学科学学院')}<div class="links">${mail}${scholar}<a href="flint.html">FLINT Lab</a></div></div></aside><div class="bodycopy">${md.parse(read('home.en.md')).replaceAll('<h2>','<h2 class="en">').replaceAll('<p>','<p class="en">')}${md.parse(read('home.zh.md')).replaceAll('<h2>','<h2 class="zh">').replaceAll('<p>','<p class="zh">')}</div></div>
@@ -52,7 +91,7 @@ index:`<div class="grid"><aside class="profile"><img src="images/me.jpg" alt="Fa
    '学术谱系 <small style="color:#888;font-weight:400">（彩蛋）</small>')}</summary>${file('genealogy')}</details>
 <div id="visitors">${head('Visitors','访客','visitor-heading')}<div class="map"><script id="mapmyvisitors" async src="${read('visitor.txt')}"></script></div></div>`,
 research:head('Research','研究','overview')
-  +jumps([['foundations','Learning theory','学习理论'],['technical-science','LLM pre-training','大模型预训练'],['earlier','Earlier work','此前的研究'],['projects','Projects & Funding','科研项目与资助'],['honors','Honors & Awards','荣誉与奖励']])
+  +jumps([['foundations','Function spaces','函数空间理论'],['scaling','Scaling of generalization','尺度泛化理论'],['technical-science','LLM pre-training','大模型预训练'],['earlier','Earlier work','此前的研究'],['projects','Projects & Funding','科研项目与资助'],['honors','Honors & Awards','荣誉与奖励']])
   +researchSections()
   +head('Honors & Awards','荣誉与奖励','honors')+markdown('awards'),
 talks:head('Talks','学术报告','talks')

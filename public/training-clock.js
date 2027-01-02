@@ -194,7 +194,7 @@
       updateControls();
     }
     function layout(){
-      width=Math.max(280,plot.getBoundingClientRect().width);height=Math.max(225,Math.min(325,width*.56));
+      width=Math.max(280,plot.getBoundingClientRect().width);height=Math.max(243,Math.min(428,width*.78));
       // Reserve the longest localized stage explanation at the current width.
       // Keep the caption footprint stable while the reader follows a curve.
       const probe=note.cloneNode(true);
